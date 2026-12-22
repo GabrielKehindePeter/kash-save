@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import Avatar from "@/components/Avatar";
+import { PROFILE_UPDATED_EVENT } from "@/lib/avatar";
 import { getSupabase } from "@/lib/supabase/client";
 
 type NavItem = { href: string; label: string; icon: string; admin?: boolean };
@@ -45,16 +47,20 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
   const [menuOpen, setMenuOpen] = useState(false);
-  const [user, setUser] = useState<{ name: string; email: string; isAdmin: boolean } | null>(null);
+  const [user, setUser] = useState<{ name: string; email: string; isAdmin: boolean; avatar: string | null } | null>(null);
 
   useEffect(() => {
-    (async () => {
+    const load = async () => {
       const supabase = getSupabase();
       const { data: { user } } = await supabase.auth.getUser();
       if (!user) return;
-      const { data } = await supabase.from("profiles").select("full_name, is_admin").eq("id", user.id).single();
-      setUser({ name: data?.full_name || user.email || "", email: user.email ?? "", isAdmin: !!data?.is_admin });
-    })();
+      const { data } = await supabase.from("profiles").select("*").eq("id", user.id).single();
+      setUser({ name: data?.full_name || user.email || "", email: user.email ?? "", isAdmin: !!data?.is_admin, avatar: data?.avatar_path ?? null });
+    };
+    load();
+    // The profile page fires this after a save or a new picture.
+    window.addEventListener(PROFILE_UPDATED_EVENT, load);
+    return () => window.removeEventListener(PROFILE_UPDATED_EVENT, load);
   }, []);
 
   const logout = async () => {
@@ -65,7 +71,6 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
 
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
   const items = NAV.filter((n) => !n.admin || user?.isAdmin);
-  const initials = (user?.name || "?").split(/\s+/).map((w) => w[0]).slice(0, 2).join("").toUpperCase();
 
   const sidebar = (
     <div className="flex h-full flex-col">
@@ -90,15 +95,14 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
         })}
       </nav>
       <div className="border-t border-line p-3">
-        <div className="flex items-center gap-3 rounded-xl px-2 py-2">
-          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-panel-2 text-sm font-semibold text-gold">
-            {initials}
-          </span>
+        <Link href="/profile" onClick={() => setMenuOpen(false)} title="Your profile"
+          className="flex items-center gap-3 rounded-xl px-2 py-2 transition hover:bg-panel-2">
+          <Avatar path={user?.avatar} name={user?.name} size={36} />
           <div className="min-w-0">
             <p className="truncate text-sm font-medium">{user?.name ?? "…"}</p>
             <p className="truncate text-xs text-muted">{user?.email}</p>
           </div>
-        </div>
+        </Link>
         <button
           onClick={logout}
           className="mt-1 flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-muted transition hover:bg-bad/10 hover:text-bad"

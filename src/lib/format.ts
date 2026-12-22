@@ -28,5 +28,6 @@ export type Profile = {
   bank_name: string | null;
   account_number: string | null;
   account_name: string | null;
+  avatar_path: string | null;
   is_admin: boolean;
 };
