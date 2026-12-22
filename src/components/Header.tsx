@@ -42,7 +42,7 @@ export default function Header() {
         <div className="flex items-center gap-1 text-sm sm:gap-2">
           {signedIn ? (
             <>
-              <Link href="/dashboard" className="rounded-lg px-3 py-2 hover:text-gold">Vaults</Link>
+              <Link href="/dashboard" className="rounded-lg px-3 py-2 hover:text-gold">Dashboard</Link>
               <Link href="/profile" className="rounded-lg px-3 py-2 hover:text-gold">Profile</Link>
               {isAdmin && <Link href="/admin" className="rounded-lg px-3 py-2 text-gold">Admin</Link>}
               <button onClick={logout} className="rounded-lg px-3 py-2 text-muted hover:text-bad">Log out</button>

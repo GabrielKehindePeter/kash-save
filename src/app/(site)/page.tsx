@@ -5,6 +5,8 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import VaultDoor from "@/components/VaultDoor";
 import Slideshow, { type Slide } from "@/components/Slideshow";
+// Slide photos (Unsplash License, no attribution required): Roth Melinda, Sunday Abegunde,
+// Vitaly Gariev, Sasun Bughdaryan, Ahmed Nasiru.
 import padlock from "../../../public/slides/padlock.jpg";
 import nairaNotes from "../../../public/slides/naira.jpg";
 import pay from "../../../public/slides/pay.jpg";
@@ -122,9 +124,6 @@ export default function Home() {
       <section>
         <h2 className="mb-6 text-2xl font-bold">Saving, made simple</h2>
         <Slideshow slides={SLIDES} />
-        <p className="mt-2 text-right text-[11px] text-muted/70">
-          Photos: Roth Melinda, Sunday Abegunde, Vitaly Gariev, Sasun Bughdaryan, Ahmed Nasiru on Unsplash
-        </p>
       </section>
 
       <section>

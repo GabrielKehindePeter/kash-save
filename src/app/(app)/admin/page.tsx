@@ -58,7 +58,6 @@ export default function AdminPage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold">Admin</h1>
       <div className="grid gap-3 sm:grid-cols-4">
         {[
           ["Money held", naira(locked.reduce((s, r) => s + Number(r.amount_kobo), 0))],

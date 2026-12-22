@@ -71,7 +71,7 @@ function PayPageInner() {
   return (
     <div className="mx-auto max-w-xl space-y-4">
       <div className="card">
-        <h1 className="mb-1 text-2xl font-bold">Fund your vault</h1>
+        <h2 className="mb-1 text-lg font-semibold">Fund your vault</h2>
         <p className="text-sm text-muted">Matures {dateTime(vault.maturity_date)}</p>
         <p className="mt-4 text-3xl font-bold text-gold">{naira(vault.amount_kobo)}</p>
       </div>
