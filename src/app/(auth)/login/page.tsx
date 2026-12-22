@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { getSupabase } from "@/lib/supabase/client";
+import { useHydrated } from "@/lib/useHydrated";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -11,6 +12,7 @@ export default function LoginPage() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const hydrated = useHydrated();
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -40,7 +42,7 @@ export default function LoginPage() {
           <input id="password" type="password" autoComplete="current-password" required className="input" value={password} onChange={(e) => setPassword(e.target.value)} />
         </div>
         {error && <p role="alert" className="rounded-lg bg-bad/10 p-3 text-sm text-bad">{error}</p>}
-        <button className="btn-gold w-full" disabled={loading}>{loading ? "Signing in…" : "Sign in"}</button>
+        <button className="btn-gold w-full" disabled={loading || !hydrated}>{loading ? "Signing in…" : "Sign in"}</button>
       </form>
       <p className="mt-6 text-center text-sm text-muted">
         New to KASH-SAVE? <Link href="/register" className="font-medium text-gold hover:underline">Create an account</Link>

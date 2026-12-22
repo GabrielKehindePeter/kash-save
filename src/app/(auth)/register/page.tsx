@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { getSupabase } from "@/lib/supabase/client";
+import { useHydrated } from "@/lib/useHydrated";
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -11,6 +12,7 @@ export default function RegisterPage() {
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [loading, setLoading] = useState(false);
+  const hydrated = useHydrated();
 
   const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement>) =>
     setForm({ ...form, [k]: e.target.value });
@@ -72,7 +74,7 @@ export default function RegisterPage() {
           <p className="mt-1.5 text-xs text-muted">At least 8 characters</p>
         </div>
         {error && <p role="alert" className="rounded-lg bg-bad/10 p-3 text-sm text-bad">{error}</p>}
-        <button className="btn-gold w-full" disabled={loading}>{loading ? "Creating account…" : "Create account"}</button>
+        <button className="btn-gold w-full" disabled={loading || !hydrated}>{loading ? "Creating account…" : "Create account"}</button>
       </form>
       <p className="mt-6 text-center text-sm text-muted">
         Already have an account? <Link href="/login" className="font-medium text-gold hover:underline">Sign in</Link>
