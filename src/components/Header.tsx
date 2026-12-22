@@ -33,7 +33,7 @@ export default function Header() {
   };
 
   return (
-    <header className="sticky top-0 z-20 border-b border-line/60 bg-ink/80 backdrop-blur">
+    <header className="sticky top-0 z-20 border-b border-line/60 bg-ink/80 pt-[env(safe-area-inset-top)] backdrop-blur">
       <nav className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
         <Link href="/" className="flex items-center gap-2 font-bold tracking-wide">
           <span className="grid h-8 w-8 place-items-center rounded-lg bg-gold text-ink">₦</span>

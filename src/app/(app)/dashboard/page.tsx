@@ -27,12 +27,12 @@ const shortDate = (d: Date) => new Intl.DateTimeFormat("en-NG", { day: "numeric"
 function StatTile({ label, value, sub, accent }: { label: string; value: string; sub: string; accent?: "ok" | "warn" | "sky" }) {
   const dot = accent === "ok" ? "bg-ok" : accent === "warn" ? "bg-warn" : accent === "sky" ? "bg-sky-400" : "bg-muted";
   return (
-    <div className="card p-5">
-      <p className="flex items-center gap-2 text-xs font-medium tracking-wide text-muted uppercase">
+    <div className="card min-w-0 p-4 sm:p-5">
+      <p className="flex items-center gap-2 text-[11px] font-medium tracking-wide text-muted uppercase sm:text-xs">
         <span className={`h-1.5 w-1.5 rounded-full ${dot}`} aria-hidden />
         {label}
       </p>
-      <p className="mt-2 text-2xl font-semibold">{value}</p>
+      <p className="mt-2 truncate text-lg font-semibold sm:text-2xl">{value}</p>
       <p className="mt-1 text-xs text-muted">{sub}</p>
     </div>
   );
@@ -302,7 +302,7 @@ function DashboardInner() {
       </section>
 
       {/* KPI row */}
-      <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <section className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         <StatTile label="Ready to withdraw" accent="ok" value={naira(sum(ready, net))} sub={`${ready.length} matured vault${ready.length === 1 ? "" : "s"}`} />
         <StatTile label="Awaiting payment" accent="warn" value={naira(sum(pending))} sub={`${pending.length} vault${pending.length === 1 ? "" : "s"} not yet funded`} />
         <StatTile label="Payout processing" accent="sky" value={naira(sum(processing, net))} sub={`${processing.length} withdrawal${processing.length === 1 ? "" : "s"} in progress`} />
