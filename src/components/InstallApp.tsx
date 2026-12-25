@@ -88,7 +88,7 @@ export function InstallBanner({ className = "bottom-4" }: { className?: string }
     <>
       <div className={`fixed inset-x-3 z-40 mx-auto flex max-w-md items-center gap-3 rounded-2xl border border-gold/30 bg-panel/95 p-3 shadow-2xl shadow-black/40 backdrop-blur md:hidden ${className}`}>
         {/* eslint-disable-next-line @next/next/no-img-element -- tiny static icon */}
-        <img src="/icons/icon-192.png" alt="" className="h-11 w-11 rounded-xl" />
+        <img src="/logo/app-icon-192.png" alt="" className="h-11 w-11 rounded-xl" />
         <div className="min-w-0 flex-1">
           <p className="text-sm font-semibold">Get the KASH-SAVE app</p>
           <p className="text-xs text-muted">{isIOS ? "Add it to your home screen" : "Install it on your phone. It's free."}</p>

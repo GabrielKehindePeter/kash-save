@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import VaultDoor from "@/components/VaultDoor";
 import Slideshow, { type Slide } from "@/components/Slideshow";
+import Currencies from "@/components/Currencies";
 // Slide photos (Unsplash License, no attribution required): Roth Melinda, Sunday Abegunde,
 // Vitaly Gariev, Sasun Bughdaryan, Ahmed Nasiru.
 import padlock from "../../../public/slides/padlock.jpg";
@@ -124,6 +125,16 @@ export default function Home() {
       <section>
         <h2 className="mb-6 text-2xl font-bold">Saving, made simple</h2>
         <Slideshow slides={SLIDES} />
+      </section>
+
+      <section>
+        <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
+          <div className="max-w-2xl">
+            <h2 className="text-2xl font-bold">Currencies</h2>
+            <p className="mt-2 text-muted">Save in naira today. More currencies are on the way, so you can lock money in the currency you earn it in.</p>
+          </div>
+        </div>
+        <Currencies />
       </section>
 
       <section>

@@ -2,10 +2,10 @@
 // Deliberately minimal: money data must always be live, so pages, API calls and Supabase
 // requests are never served from cache. Only immutable build assets are cached, plus an
 // offline page shown when there is no connection.
-const VERSION = "v1";
+const VERSION = "v2";
 const STATIC_CACHE = `kash-static-${VERSION}`;
 const OFFLINE_URL = "/offline.html";
-const PRECACHE = [OFFLINE_URL, "/icons/icon-192.png", "/icons/icon.svg"];
+const PRECACHE = [OFFLINE_URL, "/logo/app-icon-192.png", "/logo/favicon.svg"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(STATIC_CACHE).then((cache) => cache.addAll(PRECACHE)));
@@ -33,7 +33,7 @@ self.addEventListener("fetch", (event) => {
   }
 
   // Hashed build files never change, so cache-first is safe.
-  if (url.pathname.startsWith("/_next/static/") || url.pathname.startsWith("/icons/")) {
+  if (url.pathname.startsWith("/_next/static/") || url.pathname.startsWith("/logo/")) {
     event.respondWith(
       caches.match(req).then((hit) =>
         hit ||

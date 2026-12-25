@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { getSupabase } from "@/lib/supabase/client";
 import { naira, type Profile, type Vault } from "@/lib/format";
-import { net } from "@/lib/vaults";
+import { net, payoutAccount } from "@/lib/vaults";
 
 export type Banner = { ok: boolean; text: string } | null;
 
@@ -34,11 +34,12 @@ export function useVaults(initialBanner: Banner = null) {
 
   const withdraw = useCallback(
     async (v: Vault) => {
-      if (!profile?.account_number) {
+      const to = payoutAccount(v, profile);
+      if (!to) {
         setBanner({ ok: false, text: "Add your bank account on your profile before withdrawing." });
         return;
       }
-      if (!confirm(`Withdraw ${naira(net(v))} to ${profile.bank_name} ${profile.account_number}?`)) return;
+      if (!confirm(`Withdraw ${naira(net(v))} to ${to.account_name}, ${to.bank_name} ${to.account_number}?`)) return;
       setBusy(v.id);
       const { error } = await getSupabase().rpc("request_withdrawal", { p_vault: v.id });
       setBusy(null);

@@ -23,6 +23,7 @@ Built with **Next.js 16**, **Supabase** (auth, database, storage) and **Paystack
 1. Create a new project at <https://supabase.com/dashboard>.
 2. Open **SQL Editor > New query**, paste everything in `supabase/schema.sql`, and click **Run**.
    - **Already set up the database before profile pictures were added?** Run `supabase/migrations/001_profile_pictures.sql` the same way instead. It adds the `avatar_path` column and the `avatars` storage bucket, and is safe to run more than once.
+   - **Already set up the database before settlement accounts were added?** Also run `supabase/migrations/002_settlement_accounts.sql`. It adds the per-vault payout account columns. Until it runs, creating a vault fails.
 3. **Authentication > Sign In / Providers > Email**: for a quick demo, turn off "Confirm email".
 4. **Authentication > URL Configuration**: set Site URL to your Vercel address once you have it.
 5. Copy the keys from **Project Settings > API**.

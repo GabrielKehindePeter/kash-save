@@ -18,6 +18,10 @@ export type Vault = {
   withdrawal_requested_at: string | null;
   withdrawn_at: string | null;
   created_at: string;
+  /** Where this vault is paid on maturity. Null on older vaults, which use the profile account. */
+  settlement_bank_name?: string | null;
+  settlement_account_number?: string | null;
+  settlement_account_name?: string | null;
 };
 
 export type Profile = {
@@ -30,4 +34,5 @@ export type Profile = {
   account_name: string | null;
   avatar_path: string | null;
   is_admin: boolean;
+  created_at?: string;
 };

@@ -11,8 +11,8 @@ export const metadata: Metadata = {
   appleWebApp: { capable: true, title: "KASH-SAVE", statusBarStyle: "black-translucent" },
   formatDetection: { telephone: false },
   icons: {
-    icon: [{ url: "/icons/icon.svg", type: "image/svg+xml" }, { url: "/icons/icon-192.png", sizes: "192x192" }],
-    apple: [{ url: "/icons/apple-touch-icon.png", sizes: "180x180" }],
+    icon: [{ url: "/logo/favicon.svg", type: "image/svg+xml" }, { url: "/logo/app-icon-192.png", sizes: "192x192", type: "image/png" }],
+    apple: [{ url: "/logo/apple-touch-icon-180.png", sizes: "180x180" }],
   },
 };
 

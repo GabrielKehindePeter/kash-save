@@ -6,14 +6,9 @@ import { Suspense, useEffect, useRef, useState } from "react";
 import Avatar from "@/components/Avatar";
 import { AVATAR_BUCKET, AVATAR_MAX_BYTES, PROFILE_UPDATED_EVENT, squareResize } from "@/lib/avatar";
 import { getSupabase } from "@/lib/supabase/client";
+import { BANKS } from "@/lib/banks";
 import type { Profile } from "@/lib/format";
 
-const BANKS = [
-  "Access Bank", "Citibank", "Ecobank", "Fidelity Bank", "First Bank", "FCMB", "Globus Bank",
-  "GTBank", "Heritage Bank", "Jaiz Bank", "Keystone Bank", "Kuda", "Moniepoint", "OPay",
-  "PalmPay", "Polaris Bank", "Providus Bank", "Stanbic IBTC", "Standard Chartered", "Sterling Bank",
-  "SunTrust Bank", "Titan Trust Bank", "Union Bank", "UBA", "Unity Bank", "Wema Bank", "Zenith Bank",
-];
 
 function ProfilePageInner() {
   const [p, setP] = useState<Profile | null>(null);

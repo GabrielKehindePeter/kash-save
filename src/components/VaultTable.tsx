@@ -21,6 +21,10 @@ type Props = {
   onWithdraw: (v: Vault) => void;
 };
 
+/** "to GTBank •••• 6789" when the vault has its own settlement account. */
+const destination = (v: Vault) =>
+  v.settlement_bank_name && v.settlement_account_number ? `to ${v.settlement_bank_name} •••• ${v.settlement_account_number.slice(-4)}` : null;
+
 const showsProgress = (v: Vault) => v.status === "locked" || v.status === "withdrawal_requested" || v.status === "withdrawn";
 
 /** Lock progress, shown as complete once a payout has started. */
@@ -92,6 +96,7 @@ export default function VaultTable({ vaults, now, busy, onWithdraw }: Props) {
                   <td className="px-3 py-4 text-right">
                     <p className="font-medium tabular-nums">{naira(net(v))}</p>
                     <p className="text-xs text-muted tabular-nums">fee {naira(v.fee_kobo)}</p>
+                    {destination(v) && <p className="text-xs whitespace-nowrap text-muted">{destination(v)}</p>}
                   </td>
                   <td className="px-5 py-4 text-right">{action(v)}</td>
                 </tr>
@@ -118,7 +123,7 @@ export default function VaultTable({ vaults, now, busy, onWithdraw }: Props) {
               <div className="flex items-center justify-between gap-3">
                 <div>
                   {timeCell(v)}
-                  <p className="text-xs text-muted">You receive <span className="text-[#e8ecf5]">{naira(net(v))}</span></p>
+                  <p className="text-xs text-muted">You receive <span className="text-[#e8ecf5]">{naira(net(v))}</span> {destination(v)}</p>
                 </div>
                 {action(v)}
               </div>

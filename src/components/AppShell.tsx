@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import Avatar from "@/components/Avatar";
+import Brand, { BrandMark } from "@/components/Brand";
 import { InstallBanner, InstallMenuItem } from "@/components/InstallApp";
 import { PROFILE_UPDATED_EVENT } from "@/lib/avatar";
 import { getSupabase } from "@/lib/supabase/client";
@@ -42,15 +43,6 @@ function Icon({ d, className = "h-5 w-5" }: { d: string; className?: string }) {
   );
 }
 
-function Logo() {
-  return (
-    <Link href="/" className="flex items-center gap-2 font-bold tracking-wide">
-      <span className="grid h-8 w-8 place-items-center rounded-lg bg-gold text-ink">₦</span>
-      KASH-SAVE
-    </Link>
-  );
-}
-
 export default function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
@@ -82,7 +74,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
 
   const sidebar = (
     <div className="flex h-full flex-col">
-      <div className="flex h-16 items-center px-5"><Logo /></div>
+      <div className="flex h-16 items-center px-5"><Brand className="h-10" /></div>
       <nav className="flex-1 space-y-1 px-3 py-4" aria-label="Main">
         {items.map((n) => {
           const active = isActive(n.href);
@@ -135,6 +127,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="sticky top-0 z-30 border-b border-line/60 bg-ink/85 backdrop-blur pt-[env(safe-area-inset-top)]">
           <div className="flex h-14 items-center gap-3 px-4 sm:px-6 lg:h-16">
+            <Link href="/dashboard" aria-label="Overview" className="lg:hidden"><BrandMark className="h-7" /></Link>
             <h1 className="flex-1 truncate text-lg font-semibold">{TITLES[pathname] ?? ""}</h1>
             {pathname !== "/vault/new" && (
               <Link href="/vault/new" className="btn-gold hidden px-4 py-2 text-sm lg:inline-flex">

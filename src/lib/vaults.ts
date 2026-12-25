@@ -1,4 +1,5 @@
-import type { Vault } from "@/lib/format";
+import type { BankAccount } from "@/lib/banks";
+import type { Profile, Vault } from "@/lib/format";
 
 export type VaultFilter = "all" | "active" | "ready" | "pending" | "closed";
 
@@ -23,3 +24,19 @@ export function category(v: Vault, now: number): Exclude<VaultFilter, "all"> {
 }
 
 export const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
+
+type PayoutSource = Pick<Profile, "bank_name" | "account_number" | "account_name">;
+
+/**
+ * The account a vault is paid to: the settlement account chosen for the vault,
+ * or, for vaults created without one, the bank account on the owner's profile.
+ */
+export function payoutAccount(v: Vault, profile: PayoutSource | null | undefined): (BankAccount & { fromVault: boolean }) | null {
+  if (v.settlement_account_number && v.settlement_bank_name && v.settlement_account_name) {
+    return { bank_name: v.settlement_bank_name, account_number: v.settlement_account_number, account_name: v.settlement_account_name, fromVault: true };
+  }
+  if (profile?.account_number && profile.bank_name && profile.account_name) {
+    return { bank_name: profile.bank_name, account_number: profile.account_number, account_name: profile.account_name, fromVault: false };
+  }
+  return null;
+}

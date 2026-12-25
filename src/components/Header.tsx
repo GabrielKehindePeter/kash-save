@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import Brand from "@/components/Brand";
 import { getSupabase } from "@/lib/supabase/client";
 
 export default function Header() {
@@ -35,10 +36,7 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-20 border-b border-line/60 bg-ink/80 pt-[env(safe-area-inset-top)] backdrop-blur">
       <nav className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
-        <Link href="/" className="flex items-center gap-2 font-bold tracking-wide">
-          <span className="grid h-8 w-8 place-items-center rounded-lg bg-gold text-ink">₦</span>
-          KASH-SAVE
-        </Link>
+        <Brand className="h-9 sm:h-10" />
         <div className="flex items-center gap-1 text-sm sm:gap-2">
           {signedIn ? (
             <>
